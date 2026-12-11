@@ -175,6 +175,106 @@ PK — первичный ключ, FK — внешний ключ. В стол�
 
 Также список услуг вынесен в отдельный справочник services, а услуги конкретной заявки хранятся в order_services. Поэтому не нужно записывать несколько услуг в одно поле или добавлять новые столбцы для каждой услуги.
 
-## 8. Дальнейшая работа
+## 8. ER-диаграмма
 
-В следующей части проекта будут созданы SQL-скрипты структуры и тестовых данных, а также ER-диаграмма Mermaid. Затем будут добавлены запросы поиска, отчёты, транзакции, индексы и веб-интерфейс.
+```mermaid
+erDiagram
+    CUSTOMERS ||--o{ DEVICES : owns
+    DEVICES ||--o{ REPAIR_ORDERS : repairs
+    EMPLOYEES ||--o{ REPAIR_ORDERS : accepts
+    EMPLOYEES |o--o{ REPAIR_ORDERS : assigned
+    REPAIR_ORDERS ||--o{ ORDER_SERVICES : includes
+    SERVICES ||--o{ ORDER_SERVICES : service
+    REPAIR_ORDERS ||--o{ ORDER_PARTS : uses
+    PARTS ||--o{ ORDER_PARTS : part
+    CUSTOMERS {
+        integer customer_id PK
+        varchar full_name
+        varchar phone UK
+        varchar email
+    }
+    EMPLOYEES {
+        integer employee_id PK
+        varchar full_name
+        varchar role
+        varchar phone UK
+    }
+    DEVICES {
+        integer device_id PK
+        integer customer_id FK
+        varchar device_type
+        varchar model
+        varchar serial_number UK
+    }
+    REPAIR_ORDERS {
+        integer order_id PK
+        integer device_id FK
+        integer admin_id FK
+        integer technician_id FK
+        text problem
+        varchar status
+        timestamp accepted_at
+        date due_date
+        timestamp completed_at
+        timestamp issued_at
+        timestamp cancelled_at
+    }
+    SERVICES {
+        integer service_id PK
+        varchar name UK
+        numeric price
+        text description
+    }
+    ORDER_SERVICES {
+        integer order_id PK, FK
+        integer service_id PK, FK
+        integer quantity
+        numeric unit_price
+    }
+    PARTS {
+        integer part_id PK
+        varchar sku UK
+        varchar name
+        numeric price
+        integer stock_quantity
+    }
+    ORDER_PARTS {
+        integer order_id PK, FK
+        integer part_id PK, FK
+        integer quantity
+        numeric unit_price
+    }
+```
+
+## 9. Запуск и проверка
+
+На пустой тестовой базе `fixpc_test` выполнить скрипты в следующем порядке.
+
+```sh
+psql -d fixpc_test -v ON_ERROR_STOP=1 -f schema.sql
+psql -d fixpc_test -v ON_ERROR_STOP=1 -f seed.sql
+```
+
+В `psql` или редакторе SQL выполнить первый запрос из `checks.sql`. Результат на PostgreSQL 17.12:
+
+| Таблица | Строк |
+|---|---:|
+| customers | 24 |
+| employees | 20 |
+| devices | 24 |
+| repair_orders | 24 |
+| services | 20 |
+| order_services | 45 |
+| parts | 20 |
+| order_parts | 23 |
+
+Две вставки из `checks.sql` выполнить отдельно. В PostgreSQL обе были отклонены:
+
+| Попытка вставки | Ограничение | SQLSTATE |
+|---|---|---|
+| Устройство с несуществующим клиентом | `devices_customer_id_fkey` | `23503` |
+| Клиент с повторяющимся телефоном | `customers_phone_key` | `23505` |
+
+В данных есть заявка № 18 без мастера и даты завершения, устройство № 24 без заявок, заявки от 1 ноября и 1 декабря, а также администраторы с разным количеством заявок.
+
+Роли сотрудников проверяются при оформлении заявки. Добавление использованной запчасти и списание остатка выполняются в одной транзакции на уровне приложения. Значения в `seed.sql` отражают текущее состояние склада.
