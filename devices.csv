@@ -1,0 +1,4 @@
+customer_id,device_type,model,serial_number
+1,laptop,Lenovo IdeaPad 3,HW6-001
+2,desktop,Office PC,HW6-002
+3,laptop,Asus VivoBook,HW6-003
