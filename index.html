@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixPC - Запчасти</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:#182740;font:16px/1.45 Arial,sans-serif}
+header{background:#14263f;color:white}
+nav,main{max-width:1120px;padding:20px;margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{flex-wrap:wrap}
+nav a{color:white;font-size:15px}
+nav strong{margin-right:auto}
+#requests,#report{margin:20px 0}
+#cards,.reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;margin-top:12px}
+article{border:1px solid #dae2ec;border-radius:8px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+article p{margin:5px 0}
+article small{font-size:13px}
+article.active{border-color:#087567;background:#e7f7f3}
+article button{padding:5px 10px}
+button:disabled{cursor:default;opacity:.7}
+#cards{max-height:380px;overflow:auto}
+nav strong{font-size:23px}
+strong span{color:#52e0c3}
+nav small{color:#d1dcec}
+h1{margin:10px 0 20px;font-size:30px}
+h2{font-size:20px;margin:0 0 12px}
+.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start}
+section{padding:22px;border:1px solid #dfe5ec;border-radius:14px;background:white}
+button,input,select{font:inherit;border:1px solid #bdcad7;border-radius:8px;padding:11px;min-width:0}
+input,select{width:100%;color:inherit;background:white}
+button{color:#164967;background:white;cursor:pointer}
+button:hover{background:#e6f4f3}
+form button{width:100%;background:#087567;color:white;font-weight:bold;border:0;margin-top:18px}
+form button:hover{background:#07584f}
+label{display:block;font-size:14px;font-weight:bold;margin:13px 0 5px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}
+td,th{padding:11px 6px;border-bottom:1px solid #e6ebf0;text-align:right}
+td:first-child,th:first-child{text-align:left}
+th,small{color:#586b82;font-weight:normal}
+td small{display:block}
+td button{font-size:14px;padding:6px 9px}
+tr.active{background:#e7f7f3}
+.error{display:block;color:#b22725;font-size:14px}
+[aria-invalid=true]{border-color:#b22725}
+#result:not(:empty){padding:12px;background:#e7f7f3;color:#07584f;border-radius:8px;margin-top:14px}
+aside{position:sticky;top:14px}
+hr{border:0;border-top:1px solid #dae2ec;margin:20px 0}
+#items p{font-size:14px}
+@media(max-width:780px){
+.layout{display:flex;flex-direction:column}
+aside,section{width:100%;position:static}
+main,nav{padding:14px}
+section{padding:14px}
+h1{font-size:25px}
+td,th{padding:9px 3px}
+td button{padding:6px}
+#catalog{max-height:350px;overflow:auto}
+}
+</style>
+
+</head>
+<body>
+<header><nav><strong>Fix<span>PC</span></strong><small>Сервисный центр · Склад</small><a href="#requests">Заявки</a><a href="#stock">Склад</a><a href="#report">Отчёт</a></nav></header>
+<main>
+<h1>Запчасти для ремонта</h1>
+<section id="requests">
+<h2>Последние 10 заявок</h2>
+<p>Списание доступно только для заявок в работе.</p>
+<input id="filter" type="search" aria-label="Поиск заявок" placeholder="Номер, модель или клиент">
+<div id="cards"><article><b>№ 24 · Lenovo IdeaPad 3</b>
+<p>Алексей Смирнов · Повторная диагностика, не загружается</p>
+<small>01.12.2026 09:00 · Принята</small></article>
+<article><b>№ 23 · Lenovo ThinkCentre M70</b>
+<p>Вадим Серов · Не видит диск</p>
+<small>01.12.2026 09:00 · Принята</small></article>
+<article><b>№ 22 · MSI MAG Infinite</b>
+<p>Вера Котова · Выключается в игре</p>
+<small>22.11.2026 09:00 · Готова</small></article>
+<article><b>№ 21 · ASUS ExpertCenter D5</b>
+<p>Сергей Громов · Не включается после отключения питания</p>
+<small>21.11.2026 09:00 · Принята</small></article>
+<article class="active"><b>№ 20 · HP ProDesk 400</b>
+<p>Полина Белова · Сильно греется</p>
+<small>20.11.2026 09:00 · В работе · Выбрана</small></article>
+<article><b>№ 19 · Dell OptiPlex 7090</b>
+<p>Илья Захаров · Повреждён корпус</p>
+<small>19.11.2026 09:00 · Отменена</small></article>
+<article><b>№ 18 · Lenovo ThinkBook 15</b>
+<p>Юлия Макарова · Реклама в браузере</p>
+<small>18.11.2026 09:00 · Принята</small></article>
+<article><b>№ 17 · Acer Swift 3</b>
+<p>Роман Андреев · Не работает звук</p>
+<small>17.11.2026 09:00 · В работе</small></article>
+<article><b>№ 16 · MSI Modern 14</b>
+<p>Алина Николаева · Не подключается к Wi-Fi</p>
+<small>16.11.2026 09:00 · Готова</small></article>
+<article><b>№ 15 · HP EliteBook 840</b>
+<p>Кирилл Степанов · Синий экран</p>
+<small>15.11.2026 09:00 · Выдана</small></article>
+</div>
+<p id="missing" hidden>Заявки не найдены. <button id="clear">Сбросить поиск</button></p>
+</section>
+<div class="layout" id="stock">
+<section>
+<div class="row"><h2>Склад</h2><small id="count">Показано 20 из 20</small></div>
+<div class="row"><input type="search" id="search" aria-label="Поиск запчастей" placeholder="Название или артикул"><button disabled id="reset">Сбросить</button></div>
+<div id="catalog">
+<table>
+<thead><tr><th>Запчасть</th><th>Цена, ₽</th><th>Шт.</th><th>Статус</th></tr></thead>
+<tbody id="rows"><tr><td>SSD 500 ГБ<small>P-001</small></td><td>2800</td><td>6</td><td>В наличии</td></tr>
+<tr><td>SSD 1 ТБ<small>P-002</small></td><td>4500</td><td>7</td><td>В наличии</td></tr>
+<tr><td>DDR4 8 ГБ<small>P-003</small></td><td>1400</td><td>8</td><td>В наличии</td></tr>
+<tr><td>DDR4 16 ГБ<small>P-004</small></td><td>2500</td><td>9</td><td>В наличии</td></tr>
+<tr class="active"><td>Термопаста 4 г<small>P-005</small></td><td>450</td><td>10</td><td>Выбрана</td></tr>
+<tr><td>Вентилятор IdeaPad<small>P-006</small></td><td>850</td><td>11</td><td>В наличии</td></tr>
+<tr><td>Вентилятор VivoBook<small>P-007</small></td><td>950</td><td>12</td><td>В наличии</td></tr>
+<tr><td>Разъём питания DC<small>P-008</small></td><td>400</td><td>5</td><td>В наличии</td></tr>
+<tr><td>Клавиатура Lenovo<small>P-009</small></td><td>1600</td><td>6</td><td>В наличии</td></tr>
+<tr><td>Клавиатура ASUS<small>P-010</small></td><td>1700</td><td>7</td><td>В наличии</td></tr>
+<tr><td>Матрица 15.6 FHD<small>P-011</small></td><td>5400</td><td>8</td><td>В наличии</td></tr>
+<tr><td>Аккумулятор HP<small>P-012</small></td><td>3200</td><td>9</td><td>В наличии</td></tr>
+<tr><td>Аккумулятор Dell<small>P-013</small></td><td>3500</td><td>10</td><td>В наличии</td></tr>
+<tr><td>Блок питания 500 Вт<small>P-014</small></td><td>3000</td><td>11</td><td>В наличии</td></tr>
+<tr><td>Блок питания 650 Вт<small>P-015</small></td><td>4200</td><td>12</td><td>В наличии</td></tr>
+<tr><td>Wi-Fi AX200<small>P-016</small></td><td>1600</td><td>5</td><td>В наличии</td></tr>
+<tr><td>Шлейф матрицы<small>P-017</small></td><td>700</td><td>6</td><td>В наличии</td></tr>
+<tr><td>Корпус ноутбука<small>P-018</small></td><td>2900</td><td>7</td><td>В наличии</td></tr>
+<tr><td>Кабель SATA<small>P-019</small></td><td>250</td><td>8</td><td>В наличии</td></tr>
+<tr><td>Кулер процессора<small>P-020</small></td><td>1300</td><td>9</td><td>В наличии</td></tr>
+</tbody>
+</table>
+<p id="empty" hidden>Ничего не найдено. Измените запрос или сбросьте поиск.</p>
+</div>
+</section>
+<aside><section>
+<h2>Списание по заявке</h2>
+<form id="issue" novalidate>
+<label for="order">Номер заявки</label>
+<input id="order" list="available" type="number" value="20" required aria-describedby="orderError">
+<span id="orderError" class="error" role="alert"></span>
+<datalist id="available"><option value="17">Acer Swift 3</option><option value="20">HP ProDesk 400</option></datalist>
+<small>В работе № 17 и № 20</small>
+<label for="part">Запчасть</label>
+<select id="part" required aria-describedby="partError"><option value="">Выберите запчасть</option><option value="1">P-001 · SSD 500 ГБ</option>
+<option value="2">P-002 · SSD 1 ТБ</option>
+<option value="3">P-003 · DDR4 8 ГБ</option>
+<option value="4">P-004 · DDR4 16 ГБ</option>
+<option value="5" selected>P-005 · Термопаста 4 г</option>
+<option value="6">P-006 · Вентилятор IdeaPad</option>
+<option value="7">P-007 · Вентилятор VivoBook</option>
+<option value="8">P-008 · Разъём питания DC</option>
+<option value="9">P-009 · Клавиатура Lenovo</option>
+<option value="10">P-010 · Клавиатура ASUS</option>
+<option value="11">P-011 · Матрица 15.6 FHD</option>
+<option value="12">P-012 · Аккумулятор HP</option>
+<option value="13">P-013 · Аккумулятор Dell</option>
+<option value="14">P-014 · Блок питания 500 Вт</option>
+<option value="15">P-015 · Блок питания 650 Вт</option>
+<option value="16">P-016 · Wi-Fi AX200</option>
+<option value="17">P-017 · Шлейф матрицы</option>
+<option value="18">P-018 · Корпус ноутбука</option>
+<option value="19">P-019 · Кабель SATA</option>
+<option value="20">P-020 · Кулер процессора</option>
+</select>
+<span id="partError" class="error" role="alert"></span>
+<label for="qty">Количество, шт.</label>
+<input id="qty" type="number" min="1" step="1" required value="1" aria-describedby="qtyError">
+<span id="qtyError" class="error" role="alert"></span>
+<button disabled>Списать со склада</button>
+</form>
+<div id="result" role="status"></div>
+<hr>
+<div id="items"><b>№ 20 · HP ProDesk 400</b><p>Термопаста 4 г · 1 × 450 ₽</p><p>Кулер процессора · 1 × 1300 ₽</p><b>Всего за запчасти: 1750 ₽</b></div>
+</section></aside>
+</div>
+<section id="report">
+<h2>Просрочка выше средней на 25.11.2026</h2>
+<div class="reports">
+<article><b>№ 17 · Acer Swift 3</b>
+<p>Роман Андреев · Мастер: Георгий Титов</p>
+Срок 21.11.2026 · Просрочка 4 дня</article>
+<article><b>№ 18 · Lenovo ThinkBook 15</b>
+<p>Юлия Макарова · Мастер: Не назначен</p>
+Срок 22.11.2026 · Просрочка 3 дня</article>
+</div>
+</section>
+</main>
+</body>
+</html>
