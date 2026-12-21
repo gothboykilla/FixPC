@@ -164,7 +164,7 @@ get("issue").onsubmit = function(event) {
     showStock()
     showOrder()
     get("result").textContent = "Заявка № " + current.id + ". Списано: " + selected.name +
-        " — " + amount + " шт. Остаток: " + selected.stock + " шт."
+        " - " + amount + " шт. Остаток: " + selected.stock + " шт."
 }
 
 search.oninput = showStock
